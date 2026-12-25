@@ -11,14 +11,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter+Tight:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-/* Tokens. Troque a rampa quente por uma familia propria antes de publicar. */
+/* Tokens. Familia propria: amarelo, menta, rose e azul escuro; o azul escuro e o destaque principal. */
 :root {
   --cream-50: #fafaf4; --cream-100: #f2f1e8; --cream-200: #e4e2d6; --cream-500: #a8a594; --cream-700: #6e6b5e;
   --ink-950: #101013; --ink-900: #1a1a1e; --ink-800: #27272b; --ink-500: #6d6d78; --ink-300: #ccccd1;
-  --yellow-200: #ffe8a2; --yellow-300: #ffdd73; --yellow-400: #fec63a; --yellow-500: #ffaf01;
-  --tangerine-400: #ff9932; --tangerine-500: #ff8204;
-  --orange-400: #ff6529; --orange-600: #fa500f;
-  --red-600: #e51300; --red-700: #ad0e00;
+  --yellow-200: #fff0b8; --yellow-300: #ffe587; --yellow-400: #ffdb63; --yellow-500: #ffd23f;
+  --mint-400: #7fe0c9; --mint-500: #3bceac;
+  --rose-400: #f4708c; --rose-600: #ee4266;
+  --navy-600: #2e4bc6; --navy-800: #1a2b7a;
   --blue-200: #b9daff; --blue-300: #87c6fd; --blue-400: #55b3fb; --blue-600: #0082e6; --blue-800: #044298;
   --green-200: #b8f1dd; --green-300: #94eacc; --green-500: #44ba82; --green-800: #1b7250;
   --lavender-300: #db9bee; --lavender-500: #b442d7; --lavender-700: #7a2694;
@@ -144,29 +144,29 @@ td.spec { color: var(--muted); }
 [data-sprite] { display: inline-block; }
 
 
-/* 05 Surfaces */
+/* 07 Surfaces */
 .field { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); aspect-ratio: 3 / 2; overflow: hidden; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .card { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 66.667%; background: var(--cream-50); color: var(--ink-950); border-radius: var(--radius); padding: 16px; box-shadow: 0 1px 2px rgba(16,16,19,.08), 0 8px 24px rgba(16,16,19,.12); }
 .card .row { display: flex; align-items: center; gap: 12px; padding: 8px 0; border-top: 1px solid var(--cream-200); font-size: 14px; }
 .card .prompt { font-family: var(--font-mono); font-size: 13px; color: var(--cream-700); padding-bottom: 12px; }
 .caret { display: inline-block; width: 8px; height: 16px; background: var(--ink-950); vertical-align: -3px; animation: blink 1s steps(2, jump-none) infinite; }
 
-/* 06 Overlap */
+/* 08 Overlap */
 .overlap { position: relative; aspect-ratio: 1; background: var(--yellow-200); padding: 0; }
 .overlap i { position: absolute; }
 .overlap .o1 { left: 41.667%; top: 16.667%; width: 33.333%; height: 33.333%; background: var(--blue-400); }
-.overlap .o2 { left: 16.667%; top: 41.667%; width: 33.333%; height: 33.333%; background: var(--orange-600); }
+.overlap .o2 { left: 16.667%; top: 41.667%; width: 33.333%; height: 33.333%; background: var(--rose-600); }
 .overlap .o3 { left: 41.667%; top: 66.667%; width: 25%; height: 25%; background: var(--yellow-500); }
 .overlap .x1 { left: 41.667%; top: 41.667%; width: 8.333%; height: 8.333%; background: var(--blue-600); }
-.overlap .x2 { left: 41.667%; top: 66.667%; width: 8.333%; height: 8.333%; background: var(--tangerine-500); }
+.overlap .x2 { left: 41.667%; top: 66.667%; width: 8.333%; height: 8.333%; background: var(--mint-500); }
 .note { display: flex; flex-direction: column; justify-content: flex-end; gap: 16px; }
 .note p { max-width: 40ch; }
 code { font-family: var(--font-mono); font-size: 13px; }
 
-/* 07 Components */
+/* 09 Components */
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: var(--radius); border: 1px solid transparent; font: 500 14px/1 var(--font-display); letter-spacing: .01em; cursor: pointer; text-decoration: none; }
 .btn.primary { background: var(--cream-50); color: var(--ink-950); }
-.btn.brand { background: var(--orange-600); color: var(--cream-50); }
+.btn.brand { background: var(--navy-600); color: var(--cream-50); }
 .btn.ghost { background: transparent; color: inherit; border-color: var(--line); }
 .btn:active { transform: translateY(1px); }
 .btn:focus-visible, .nav a:focus-visible { outline: 2px solid var(--blue-400); outline-offset: 2px; }
@@ -177,16 +177,56 @@ code { font-family: var(--font-mono); font-size: 13px; }
 .chip.off { color: var(--muted); font-weight: 400; }
 .bento .cell { height: 208px; display: flex; flex-direction: column; justify-content: space-between; }
 .bento h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 500; }
-.bento .quote { grid-row: span 2; height: auto; background: var(--red-600); color: var(--cream-50); font-size: 1.5rem; line-height: 1.2; font-weight: 500; }
+.bento .quote { grid-row: span 2; height: auto; background: var(--navy-600); color: var(--cream-50); font-size: 1.5rem; line-height: 1.2; font-weight: 500; }
 .bento .quote small { font-family: var(--font-mono); font-size: 12px; font-weight: 400; letter-spacing: 0; }
 
-/* 08 Motion */
+/* 11 Motion */
 .stage { height: 144px; position: relative; overflow: hidden; background: var(--tint); margin: -24px -24px 24px; border-bottom: 1px solid var(--line); }
-.stage i { position: absolute; left: calc(50% - 32px); bottom: 0; width: 64px; height: 64px; background: var(--orange-600); transform-origin: bottom; }
+.stage i { position: absolute; left: calc(50% - 32px); bottom: 0; width: 64px; height: 64px; background: var(--navy-600); transform-origin: bottom; }
 .stage svg { display: block; }
 .fx-text { display: flex; align-items: center; justify-content: center; font-family: var(--font-pixel); font-size: 20px; letter-spacing: 0; white-space: pre; }
 .motion .cell b { font-weight: 500; display: block; margin-bottom: 4px; }
 .motion .cell code { font-size: 12px; color: var(--muted); }
+
+/* 05 Figures: elenco em pe sobre uma faixa de chao; os moveis sao silhuetas na cor do chao */
+.cast { display: flex; align-items: flex-end; justify-content: space-between; padding: 72px 48px 0; background: var(--tint); }
+.cast [data-sprite] { display: block; }
+.floor { height: 24px; background: var(--ink-950); }
+
+/* 06 Rails: um fio por linha, rotulo acima do fio, caixas de uma coluna centradas nele */
+.rail { position: relative; aspect-ratio: 6; }
+.rail::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: var(--line); transform-origin: left; }
+.rail .mono { position: absolute; left: 24px; bottom: calc(50% + 8px); }
+.rail .box { position: absolute; top: 16.667%; width: calc(100% / 9); aspect-ratio: 1; display: flex; align-items: center; justify-content: center; transform-origin: bottom; }
+.rail .box [data-sprite] { width: 58%; }
+.rail .box svg { width: 100%; height: auto; }
+.rail .box.tall [data-sprite] { width: 44%; }
+
+/* 10 Charts: abas marcadas so pelo texto; barras chapadas em uma trilha de 5 colunas */
+.tabs { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tab { text-align: left; padding: 16px 24px; background: none; border: 0; border-right: 1px solid var(--line); font: 400 15px/1.2 var(--font-display); letter-spacing: -0.01em; color: var(--muted); cursor: pointer; }
+.tab[aria-selected="true"] { color: var(--ink-950); font-weight: 600; }
+.tab:focus-visible { outline: 2px solid var(--blue-400); outline-offset: -2px; }
+.chart h3 { font-size: 1.375rem; line-height: 1.2; font-weight: 500; padding: 24px; border-bottom: 1px solid var(--line); }
+.bar-row { display: grid; grid-template-columns: 3fr 5fr 1fr; border-bottom: 1px solid var(--line); min-height: 48px; }
+.bar-row > * { display: flex; align-items: center; min-width: 0; }
+.bar-row .name { padding: 0 24px; border-right: 1px solid var(--line); font-size: 15px; }
+.bar-row .name.lead { font-weight: 600; }
+.bar-row .track { position: relative; }
+.bar-row .track u { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.bar-row .track i { position: relative; display: block; height: 24px; background: var(--ink-800); }
+.bar-row .track i.lead { background: var(--navy-600); }
+.bar-row .val { justify-content: flex-end; padding-right: 24px; font-family: var(--font-mono); font-size: 13px; }
+.bar-row.axis { min-height: 40px; }
+.bar-row.axis .name { font-size: 12px; line-height: 16px; padding-top: 12px; padding-bottom: 12px; }
+.bar-row.axis .track span { position: absolute; top: 12px; translate: -50% 0; font-family: var(--font-mono); font-size: 12px; line-height: 16px; color: var(--muted); }
+.bar-row.axis .track span:first-child { translate: 8px 0; }
+.bar-row.axis .track span:last-child { translate: -100% 0; }
+.key { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; padding: 16px 24px; font-size: 14px; }
+.key span { display: inline-flex; align-items: center; gap: 8px; }
+.key i { width: 12px; height: 12px; background: var(--ink-800); }
+.key i.lead { background: var(--navy-600); }
+.key .mono { margin-left: auto; }
 
 /* Rodape: faixas chapadas */
 footer .mark { display: flex; justify-content: center; padding: 64px 0 0; }
@@ -206,12 +246,17 @@ footer .bands i { display: block; height: 32px; }
 @keyframes from-left { from { opacity: 0; translate: -60px 0; } to { opacity: 1; translate: 0 0; } }
 @keyframes from-top { from { opacity: 0; translate: 0 -60px; } to { opacity: 1; translate: 0 0; } }
 @keyframes from-br { from { opacity: 0; translate: 40px 40px; } to { opacity: 1; translate: 0 0; } }
+@keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes grow { from { width: 0; } }
 @keyframes step-in { from { opacity: 0; translate: 0 16px; } to { opacity: 1; translate: 0 0; } }
 
 .in .o1 { animation: from-top .7s .1s var(--ease-out) both; }
 .in .o2 { animation: from-left .7s .3s var(--ease-out) both; }
 .in .o3 { animation: from-br .7s .5s var(--ease-out) both; }
 .in .x1, .in .x2 { animation: step-in .3s 1.2s steps(2) both; }
+.in .rail::before { animation: draw .7s var(--ease-out) both; }
+.in .rail .box { animation: fall .9s var(--ease-out) both; animation-delay: var(--d); }
+.in .bar-row .track i { animation: grow .6s steps(10) both; animation-delay: var(--d); }
 .in .m-fall { animation: fall .9s var(--ease-out) both; }
 .in .m-slide { animation: from-left .7s var(--ease-out) both; }
 .in .m-step { animation: step-in .5s steps(4) both; }
@@ -236,6 +281,12 @@ footer .bands i { display: block; height: 32px; }
   .c6 { grid-template-columns: repeat(3, 1fr); }
   .c3, .c2 { grid-template-columns: 1fr; }
   .bento .quote { min-height: 208px; }
+  .cast { zoom: .5; padding: 72px 32px 0; }
+  .floor { height: 12px; }
+  .rail .mono { left: 8px; bottom: calc(50% + 4px); }
+  .bar-row .name, .tab { padding-left: 12px; padding-right: 8px; }
+  .bar-row .val { padding-right: 12px; }
+  .bar-row { grid-template-columns: 3fr 4fr 2fr; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; }
@@ -251,8 +302,10 @@ footer .bands i { display: block; height: 32px; }
     <a href="#colour">Colour</a>
     <a href="#type">Type</a>
     <a href="#sprites">Sprites</a>
+    <a href="#rails">Rails</a>
     <a href="#surfaces">Surfaces</a>
     <a href="#components">Components</a>
+    <a href="#charts">Charts</a>
     <a href="#motion">Motion</a>
   </div>
 </header>
@@ -269,11 +322,11 @@ footer .bands i { display: block; height: 32px; }
           <rect class="node" x="-3" y="297" width="6" height="6"/>
           <rect class="node" x="209" y="209" width="6" height="6"/>
         </svg>
-        <i class="blk" style="left:calc(100% / 12 * 11); bottom:0; background:var(--tangerine-500); animation-delay:.1s"></i>
-        <i class="blk" style="left:calc(100% / 12 * 10); bottom:0; background:var(--red-600); animation-delay:.25s"></i>
-        <i class="blk dia" style="left:75%; bottom:0; background:var(--orange-400); animation-delay:.4s"></i>
+        <i class="blk" style="left:calc(100% / 12 * 11); bottom:0; background:var(--mint-500); animation-delay:.1s"></i>
+        <i class="blk" style="left:calc(100% / 12 * 10); bottom:0; background:var(--navy-600); animation-delay:.25s"></i>
+        <i class="blk dia" style="left:75%; bottom:0; background:var(--rose-400); animation-delay:.4s"></i>
         <i class="blk" style="left:calc(100% / 12 * 11); bottom:16.667%; background:var(--yellow-500); animation-delay:.55s"></i>
-        <i class="blk dia" style="left:calc(100% / 12 * 11); bottom:33.333%; background:var(--orange-400); animation-delay:.8s"></i>
+        <i class="blk dia" style="left:calc(100% / 12 * 11); bottom:33.333%; background:var(--rose-400); animation-delay:.8s"></i>
         <div class="sit" style="left:calc(100% / 12 * 10); bottom:16.667%"><span data-sprite="dna" data-px="5"></span></div>
         <div class="sit float" style="left:75%; top:16.667%"><span data-sprite="virus" data-px="4"></span></div>
         <div class="track"><div class="walker" data-sprite="critter" data-px="5"></div></div>
@@ -349,19 +402,65 @@ footer .bands i { display: block; height: 32px; }
   </div>
 </section>
 
+<section class="light rule" id="figures">
+  <div class="wrap layout">
+    <div class="side"><div class="side-in"><p class="mono">05</p><h2>Figures</h2></div></div>
+    <div class="main">
+      <div class="cast" aria-hidden="true">
+        <span data-sprite="cactus" data-px="6"></span>
+        <span data-sprite="presenter" data-px="6"></span>
+        <span data-sprite="researcher" data-px="6"></span>
+        <span data-sprite="analyst" data-px="6"></span>
+        <span data-sprite="courier" data-px="6"></span>
+        <span data-sprite="desk" data-px="6"></span>
+      </div>
+      <div class="floor rule"></div>
+      <div class="band">
+        <table>
+          <tbody>
+            <tr><td class="k">Figure</td><td>8 x 18 px, no face; hair, skin, top, legs and shoes are five flat tokens</td></tr>
+            <tr><td class="k">Prop</td><td>Held in one hand, drawn in colour, with its own two to four frames</td></tr>
+            <tr><td class="k">Furniture</td><td>Silhouette in the floor colour, so it reads as part of the ground; plants keep their colour</td></tr>
+            <tr><td class="k">Floor</td><td>One flat band, 24 px; every figure and prop stands on it</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="dark rule" id="rails">
+  <div class="wrap layout">
+    <div class="side"><div class="side-in"><p class="mono">06</p><h2>Rails</h2></div></div>
+    <div class="main">
+      <div id="rail-list"></div>
+      <div class="band" style="border-top:1px solid var(--line)">
+        <table>
+          <tbody>
+            <tr><td class="k">Rail</td><td>One hairline per row, 1.5 columns tall; the label sits above the line in the first column</td></tr>
+            <tr><td class="k">Box</td><td>One column square in a flat fill, centred on the line, never in the label column</td></tr>
+            <tr><td class="k">Icon</td><td>Instrument sprite, 11 to 15 px, in a hue that is not the hue of its box</td></tr>
+            <tr><td class="k">Entry</td><td>The line draws from the left in 0.7 s; boxes fall in reading order, 0.15 s apart</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="dark rule" id="surfaces">
   <div class="wrap layout">
-    <div class="side"><div class="side-in"><p class="mono">05</p><h2>Surfaces</h2></div></div>
+    <div class="side"><div class="side-in"><p class="mono">07</p><h2>Surfaces</h2></div></div>
     <div class="main">
       <div class="cells c2">
-        <div class="field" data-ramp="orange">
+        <div class="field" data-ramp="navy">
           <div class="card">
             <div class="prompt">What would you like to do today? <span class="caret"></span></div>
             <div class="row"><span data-sprite="dna" data-px="2"></span>Align these reads to the reference</div>
             <div class="row"><span data-sprite="terminal" data-px="2"></span>Build a CLI tool to parse the logs</div>
           </div>
         </div>
-        <div class="field" data-ramp="blue">
+        <div class="field" data-ramp="rose">
           <div class="card" style="width:33.333%; display:flex; justify-content:center; padding:24px"><span data-sprite="cell" data-px="8"></span></div>
         </div>
         <div class="field" data-ramp="green">
@@ -377,13 +476,13 @@ footer .bands i { display: block; height: 32px; }
 
 <section class="light rule" id="overlap">
   <div class="wrap layout">
-    <div class="side"><div class="side-in"><p class="mono">06</p><h2>Overlap</h2></div></div>
+    <div class="side"><div class="side-in"><p class="mono">08</p><h2>Overlap</h2></div></div>
     <div class="main">
       <div class="cells c2">
         <div class="cell overlap" aria-hidden="true"><i class="o2"></i><i class="o1"></i><i class="o3"></i><i class="x1"></i><i class="x2"></i></div>
         <div class="cell note">
           <p>Each square is a solid fill placed on the 12-column grid. The crossing is its own square in a darker tone of the upper colour.</p>
-          <p class="mono">blue-400 over orange-600 gives blue-600</p>
+          <p class="mono">blue-400 over rose-600 gives blue-600</p>
         </div>
       </div>
     </div>
@@ -392,7 +491,7 @@ footer .bands i { display: block; height: 32px; }
 
 <section class="dark rule" id="components">
   <div class="wrap layout">
-    <div class="side"><div class="side-in"><p class="mono">07</p><h2>Components</h2></div></div>
+    <div class="side"><div class="side-in"><p class="mono">09</p><h2>Components</h2></div></div>
     <div class="main">
       <div class="band rowgap">
         <a class="btn primary" href="#components">Start building <span class="arr">&gt;</span></a>
@@ -419,9 +518,22 @@ footer .bands i { display: block; height: 32px; }
   </div>
 </section>
 
+<section class="light rule" id="charts">
+  <div class="wrap layout">
+    <div class="side"><div class="side-in"><p class="mono">10</p><h2>Charts</h2></div></div>
+    <div class="main">
+      <div class="tabs rule" role="tablist" aria-label="Measure">
+        <button class="tab" role="tab" type="button" aria-selected="true" data-set="acc">Accuracy</button>
+        <button class="tab" role="tab" type="button" aria-selected="false" data-set="thr">Throughput</button>
+      </div>
+      <div class="chart" id="chart" role="tabpanel"></div>
+    </div>
+  </div>
+</section>
+
 <section class="light rule" id="motion">
   <div class="wrap layout">
-    <div class="side"><div class="side-in"><p class="mono">08</p><h2>Motion</h2><p style="margin-top:24px"><button class="btn ghost" id="replay" type="button">Replay</button></p></div></div>
+    <div class="side"><div class="side-in"><p class="mono">11</p><h2>Motion</h2><p style="margin-top:24px"><button class="btn ghost" id="replay" type="button">Replay</button></p></div></div>
     <div class="main">
       <div class="cells c4 motion">
         <div class="cell"><div class="stage"><i class="m-fall"></i></div><b>Fall and squash</b><code>.9s ease-out, scaleY .95 then 1.02</code></div>
@@ -440,6 +552,8 @@ footer .bands i { display: block; height: 32px; }
             <tr><td class="k">Blocks</td><td>Eased, one at a time, bottom of the stack first</td></tr>
             <tr><td class="k">Pixelation</td><td>Smooth shapes turn into 8 px cells when they change state, never behind text</td></tr>
             <tr><td class="k">Pointer</td><td>A sprite within 96 px of the cursor runs at double rate and hops by one of its own pixels</td></tr>
+            <tr><td class="k">Rails</td><td>The hairline draws from the left in 0.7 s, then each box falls and squashes</td></tr>
+            <tr><td class="k">Bars</td><td>Grow from zero in 10 steps over 0.6 s, top row first</td></tr>
             <tr><td class="k">Tiles</td><td>Three tiles per field change tone on each tick</td></tr>
           </tbody>
         </table>
@@ -452,7 +566,7 @@ footer .bands i { display: block; height: 32px; }
   <div class="wrap">
     <div class="mark"><span data-sprite="mark" data-px="16"></span></div>
     <div class="bands" aria-hidden="true">
-      <i style="background:var(--yellow-500)"></i><i style="background:var(--tangerine-500)"></i><i style="background:var(--orange-600)"></i><i style="background:var(--red-600)"></i>
+      <i style="background:var(--yellow-500)"></i><i style="background:var(--mint-500)"></i><i style="background:var(--rose-600)"></i><i style="background:var(--navy-600)"></i>
     </div>
   </div>
 </footer>
@@ -460,8 +574,8 @@ footer .bands i { display: block; height: 32px; }
 <script>
 // Paleta dos sprites: uma letra por cor, ponto e transparente.
 const INK = {
-  Y: 'var(--yellow-500)', y: 'var(--yellow-300)', T: 'var(--tangerine-500)', O: 'var(--orange-400)',
-  R: 'var(--red-600)', r: 'var(--red-700)', B: 'var(--blue-600)', L: 'var(--blue-300)', l: 'var(--blue-200)',
+  Y: 'var(--yellow-500)', y: 'var(--yellow-300)', T: 'var(--mint-500)', O: 'var(--rose-400)',
+  R: 'var(--navy-600)', r: 'var(--navy-800)', B: 'var(--blue-600)', L: 'var(--blue-300)', l: 'var(--blue-200)',
   D: 'var(--blue-800)', G: 'var(--green-300)', g: 'var(--green-500)', N: 'var(--green-800)',
   P: 'var(--lavender-500)', p: 'var(--lavender-300)', V: 'var(--lavender-700)',
   K: 'var(--ink-950)', W: 'var(--cream-50)', A: 'var(--cream-500)'
@@ -593,6 +707,165 @@ def('plot', [2, 4, 6, 8, 11].map(n => Array.from({ length: 9 }, (_, y) =>
 const scope = ['....BB...', '....BB...', '...BBB...', '...BBBB..', '...LL.B..', '...LL.B..', '...y..B..', '.DDgDDB..', '......B..', '..BBBBBB.', '.BBBBBBBB'];
 def('microscope', [scope, swap(scope, { 6: '......B..' })], [0, 0, 0, 1]);
 
+// Instrumentos: 11 a 15 px, contorno escuro, dois tons da mesma familia e um brilho.
+const canvas = (w, h, fn) => Array.from({ length: h }, (_, y) => Array.from({ length: w }, (_, x) => fn(x, y) || '.').join(''));
+
+// Lupa: o brilho atravessa a lente.
+def('lens', [0, 1, 2].map(k => canvas(15, 15, (x, y) => {
+  if (x >= 11 && (x === y || x === y + 1)) return x === y ? 'T' : 'Y';
+  const d = Math.hypot(x - 6, y - 6);
+  if (d > 6.4) return '.';
+  if (d > 5.3) return 'D';
+  if (d > 4.2) return 'B';
+  if ((x === 3 + 2 * k && y === 4 + k) || (x === 4 + 2 * k && y === 3 + k) || (x === 4 + 2 * k && y === 4 + k)) return 'W';
+  return x + y < 13 ? 'l' : 'L';
+})), [0, 0, 0, 0, 1, 2]);
+
+// Vortice: dois bracos claros girando sobre um disco escuro.
+def('vortex', Array.from({ length: 6 }, (_, k) => canvas(15, 15, (x, y) => {
+  const dx = x - 7, dy = y - 7, r = Math.hypot(dx, dy);
+  if (r > 7.3) return '.';
+  if (r < 1.2) return 'W';
+  const arm = Math.sin(2 * Math.atan2(dy, dx) - r * 0.6 + k * Math.PI / 3) > 0.5;
+  if (arm) return r < 3 ? 'l' : r < 5.5 ? 'L' : 'B';
+  return r < 6.5 ? 'D' : '.';
+})));
+
+// Planeta: um brilho corre pela frente do anel e uma mancha cruza o disco.
+const planet = ['.....ppppp.....', '....ppppppp....', '...ppPPPPPPP...', '...PPPPPPPPP...', '.LLpppPPPPPPLL.', 'L..PPPPPPPPP..L', 'LLLLLLLLLLLLLLL', '.LLPPPPPPPVVLL.', '...VVVVVVVVV...', '....PPPPPVV....', '.....VVVVV.....'];
+const put = (r, x, c) => r.slice(0, x) + c + r.slice(x + 1);
+def('planet', [0, 1, 2, 3, 4].map(k => swap(planet, { 3: put(planet[3], 3 + 2 * k, 'V'), 6: put(planet[6], 1 + 3 * k, 'W') })), [0, 1, 2, 3, 4, 4]);
+
+// Pocao: uma bolha sobe do liquido e sai pelo gargalo.
+const potion = ['...........', '...........', '...LLLLL...', '....L.L....', '....L.L....', '...L...L...', '..L.....L..', '.LPPPPPPPL.', 'LPPpPPPPPPL', 'LPPPPPPPVPL', 'LPPPPPPPVPL', '.LPPPPVVPL.', '..LLLLLLL..'];
+def('potion', [potion,
+  swap(potion, { 6: '..L..p..L..', 8: 'LPPPPPpPPPL' }),
+  swap(potion, { 4: '....LpL....', 8: 'LPpPPPPPPPL' }),
+  swap(potion, { 1: '.....p.....' }),
+  swap(potion, { 0: '....p......', 8: 'LPPPPpPPPPL' })], [0, 1, 2, 3, 4, 0]);
+
+// Osciloscopio: a senoide corre na tela; o ultimo botao pisca.
+def('scope', Array.from({ length: 8 }, (_, k) => canvas(15, 10, (x, y) => {
+  if (y === 9) return x === 1 || x === 2 || x === 12 || x === 13 ? 'D' : '.';
+  if (x === 0 || x === 14 || y === 0 || y === 8) return 'L';
+  if (x > 10) return x === 12 && y === 2 ? 'O' : x === 12 && y === 4 ? 'Y' : x === 12 && y === 6 ? (k % 2 ? 'R' : 'O') : 'l';
+  return y === 4 + [0, 1, 2, 1, 0, -1, -2, -1][(x + k) % 8] ? 'G' : 'K';
+})));
+
+// Atomo: duas orbitas cruzadas, um eletron em cada, nucleo na frente.
+def('atom', Array.from({ length: 8 }, (_, k) => {
+  const g = Array.from({ length: 15 }, () => Array(15).fill('.'));
+  const at = (t, s) => { const u = 8.6 * Math.cos(t), v = 2 * Math.sin(t); return [Math.round(7 + (u - v) * .7071), Math.round(7 + s * (u + v) * .7071)]; };
+  for (let i = 0; i < 96; i++) { const t = i * Math.PI / 48; let [x, y] = at(t, 1); g[y][x] = 'B'; [x, y] = at(t, -1); g[y][x] = 'L'; }
+  let [x, y] = at(k * Math.PI / 4, 1); g[y][x] = 'R';
+  [x, y] = at(Math.PI - k * Math.PI / 4, -1); g[y][x] = 'P';
+  for (let j = 5; j <= 9; j++) for (let i = 5; i <= 9; i++) if (Math.hypot(i - 7, j - 7) < 2.3) g[j][i] = i + j < 13 ? 'Y' : 'O';
+  g[6][6] = 'y';
+  return g.map(r => r.join(''));
+}));
+
+// Criostato: o pulso desce pelos tres estagios ate o chip.
+const cryo = ['.TTTTTTTTT.', '.YYYYYYYYY.', '..T.T.T.T..', '..T.T.T.T..', '..TTTTTTT..', '..YYYYYYY..', '...T.T.T...', '...T.T.T...', '...TTTTT...', '...YYYYY...', '....T.T....', '....TTT....', '....BlB....', '.....B.....'];
+def('cryostat', [cryo, swap(cryo, { 1: '.yyyyyyyyy.' }), swap(cryo, { 5: '..yyyyyyy..' }), swap(cryo, { 9: '...yyyyy...' }), swap(cryo, { 12: '....BWB....', 13: '.....L.....' })], [0, 1, 2, 3, 4, 4]);
+
+// Bancada: placa de Petri, gel, pipeta, microtubo e placa de pocos.
+const colonies = [[4, 4, 'R'], [8, 7, 'g'], [5, 8, 'P'], [8, 3, 'R'], [3, 6, 'g'], [7, 9, 'R'], [6, 5, 'P'], [9, 5, 'g']];
+def('petri', [2, 4, 6, 8].map(n => canvas(13, 13, (x, y) => {
+  const d = Math.hypot(x - 6, y - 6);
+  if (d > 6.4) return '.';
+  if (d > 5.3) return 'L';
+  const c = colonies.findIndex(p => p[0] === x && p[1] === y);
+  return c >= 0 && c < n ? colonies[c][2] : 'y';
+})), [0, 0, 1, 1, 2, 2, 3, 3, 3]);
+
+// Gel: as bandas descem em velocidades diferentes; a primeira raia e o marcador.
+def('gel', Array.from({ length: 6 }, (_, k) => canvas(11, 12, (x, y) => {
+  if (x === 0 || x === 10 || y === 0 || y === 11) return 'L';
+  if (x % 2) return 'l';
+  if (y === 1) return 'D';
+  if (x === 2) return k > 0 && [3, 5, 6, 8, 9].includes(y) && y <= 2 + 2 * k ? 'P' : 'l';
+  return k > 0 && y === 2 + Math.min(8, Math.ceil(k * [0, 0, 0, 0, 1.6, 0, 1.1, 0, 0.7][x])) ? 'B' : 'l';
+})), [0, 1, 2, 3, 4, 5, 5, 5]);
+
+const pipette = ['.DDD.', '..D..', '.BBB.', '.BBB.', '.BlB.', '.BlB.', '.BBB.', '..B..', '..L..', '..L..', '..L..', '..L..', '.....', '.....'];
+def('pipette', [swap(pipette, { 9: '..O..', 10: '..O..', 11: '..O..' }), swap(pipette, { 0: '.....', 1: '.DDD.', 10: '..O..', 11: '..O..', 12: '..O..' }), swap(pipette, { 0: '.....', 1: '.DDD.', 11: '..O..', 13: '..O..' }), swap(pipette, { 0: '.....', 1: '.DDD.' })], [0, 0, 1, 2, 3, 3]);
+
+const tube = ['LLLLLL.', 'L....LL', '.LLLLL.', '.L...L.', '.L...L.', '.LGGGL.', '.LGgGL.', '.LGGGL.', '..LGL..', '..LGL..', '...L...'];
+def('tube', [tube, swap(tube, { 5: '.LGgGL.', 6: '.LGGGL.', 7: '.LgGGL.' }), swap(tube, { 6: '.LgGGL.', 7: '.LGGgL.', 8: '..LgL..' })], [0, 0, 1, 1, 2, 2]);
+
+// Placa de pocos: a coluna em leitura fica amarela; as lidas, verdes.
+def('wellplate', Array.from({ length: 7 }, (_, k) => canvas(13, 9, (x, y) =>
+  x === 0 || x === 12 || y === 0 || y === 8 ? 'D' : x % 2 && y % 2 ? ((x - 1) / 2 < k ? 'g' : (x - 1) / 2 === k ? 'Y' : 'l') : 'B')), [0, 1, 2, 3, 4, 5, 6, 6]);
+
+// Figuras: um corpo de 8 x 18 com cinco tokens (1 cabelo, 2 pele, 3 roupa, 4 pernas, 5 sapatos; 6 e a sombra da roupa).
+const body = ['..1111..', '.111111.', '.122221.', '..2222..', '..2222..', '...22...', '.333333.', '33333333', '36333363', '36333363', '2.3333.2', '..3333..', '..4444..', '..4444..', '..4..4..', '..4..4..', '..4..4..', '.55..55.'];
+const raised = { 5: '...22..2', 6: '.3333333', 7: '3333333.', 8: '3633336.', 9: '3633336.', 10: '2.3333..' };
+
+// Pesquisadora: jaleco, um tubo erguido que troca de tom.
+const coat = { 1: 'P', 2: 'y', 3: 'l', 6: 'L', 4: 'B', 5: 'K' };
+def('researcher', [tint(swap(body, { ...raised, 3: '..2222.L', 4: '..2222.G' }), coat), tint(swap(body, { ...raised, 3: '..2222.L', 4: '..2222.g' }), coat)], [0, 0, 0, 1]);
+
+// Analista: notebook nas duas maos, um pixel da tela acende.
+const hoodie = { 1: 'D', 2: 'y', 3: 'O', 6: 'R', 4: 'K', 5: 'A' };
+def('analyst', [tint(swap(body, { 9: '2AAAAAA2', 10: '.AAAAAA.' }), hoodie), tint(swap(body, { 9: '2AAGAAA2', 10: '.AAAAAA.' }), hoodie)], [0, 0, 1, 1, 0, 1]);
+
+// Apresentador: segura um quadro onde a curva e desenhada ponto a ponto.
+const board = n => ['NNNNNNN', 'NKKKKKN', 'NKKKKKN', 'NKKKKKN', 'NKKKKKN', 'NNNNNNN'].map((r, y) =>
+  [...r].map((c, x) => x >= 1 && x <= n && [0, 4, 3, 3, 2, 1][x] === y ? 'Y' : c).join(''));
+const knit = { 1: 'R', 2: 'y', 3: 'g', 6: 'N', 4: 'D', 5: 'K' };
+def('presenter', [0, 2, 4, 5].map(n => tint(body, knit).map((r, y) => r + (board(n)[y - 4] || '.......'))), [0, 1, 2, 3, 3, 3]);
+
+// Portador: caixa de amostras na mao, um passo a cada dois tiques.
+const parka = { 1: 'D', 2: 'y', 3: 'G', 6: 'g', 4: 'B', 5: 'K' };
+const carry = f => f.map((r, y) => ({ 11: '.R.R.', 12: 'RRRRR', 13: 'RrRrR', 14: 'RRRRR' }[y] || '...' + r.slice(0, 2)) + r.slice(2));
+def('courier', [carry(tint(body, parka)), carry(tint(swap(body, { 15: '.4....4.', 16: '.4....4.', 17: '55....55' }), parka))], [0, 0, 1, 1]);
+
+// Mesa: silhueta na cor do chao, com cafe fumegando e livros em cor; uma linha e digitada no monitor.
+const mon = n => ['KKKKKKKK', 'KKKKKKKK', 'K' + 'G'.repeat(n) + 'K'.repeat(7 - n), 'KKKKKKKK', 'KKKKKKKK', '...KK...'];
+const mug = k => [k ? '...A..' : '..A...', k ? '..A...' : '...A..', '......', '.TTT..', '.TTTT.', '.TTT..'];
+const books = ['......', '......', '..PPPP', '.RRyRR', 'BBBBlB', '.ggGgg'];
+def('desk', [0, 2, 4, 6].map((n, k) => [...mon(n).map((r, y) => mug(k % 2)[y] + '..' + r + books[y]),
+  'KKKKKKKKKKKKKKKKKKKKKK', 'KKKKKKKKKKKKKKKKKKKKKK', 'KK..................KK', 'KK..................KK', 'KK..................KK', 'KK..................KK']), [0, 1, 2, 3, 3, 0]);
+
+// Cacto: verde em dois tons no vaso laranja; a flor abre no topo.
+const cactus = ['.........', '....g....', '...gGg...', '...gGg...', 'g..gGg...', 'Gg.gGg..g', 'Gg.gGg.gG', 'GggGGg.gG', '.ggGGgggG', '...gGggg.', '...gGg...', '.TTTTTTT.', '..OOOOO..', '..OOOOO..'];
+def('cactus', [cactus, swap(cactus, { 1: '....P....' }), swap(cactus, { 0: '....P....', 1: '...PyP...' })], [0, 0, 1, 2, 2, 2]);
+
+// Oficio: livro, cafe, camera, paleta, lapis e tesoura.
+
+// Livro aberto: uma folha levanta na direita e cruza ate a esquerda.
+const book = ['.............', '.DDDDD.DDDDD.', 'DlllllDlllllD', 'DlAAAlDlAAAlD', 'DlllllDlllllD', 'DlAAAlDlAAAlD', 'DlllllDlllllD', 'DDDDDDDDDDDDD'];
+def('book', [book, ...[9, 6, 3].map(x => book.map((r, y) => y < 7 ? put(r, x, 'L') : r))], [0, 0, 0, 1, 2, 3]);
+
+const coffee = ['..A..A...', '...A..A..', '..A..A...', '.........', 'TTTTTTT..', 'TrrrrrTTT', 'TTTTTTT.T', 'TTTTTTTTT', 'TTTTTTT..', '.TTTTT...', 'OOOOOOOOO'];
+def('coffee', [coffee, swap(coffee, { 0: '...A..A..', 1: '..A..A...', 2: '...A..A..' })], [0, 0, 1, 1]);
+
+// Camera: o flash dispara e a lente reflete.
+const camera = ['..AAA....RR..', 'KKKKKKKKKKKKK', 'KAAKKLLLKKKYK', 'KKKKLBBBLKKKK', 'KKKKLBlBLKKKK', 'KKKKLBBBLKKKK', 'KKKKKLLLKKKKK', 'KKKKKKKKKKKKK'];
+def('camera', [camera, swap(camera, { 0: '..AAA....rr..', 2: 'KAAKKLLLKKKWK', 3: 'KKKKLlllLKKKK', 4: 'KKKKLlWlLKKKK', 5: 'KKKKLlllLKKKK' })], [0, 0, 0, 0, 0, 1]);
+
+// Paleta: cinco tintas; o brilho de tinta fresca passa de uma para a outra.
+const paints = [[3, 2, 'R'], [6, 1, 'Y'], [9, 2, 'g'], [2, 5, 'B'], [5, 6, 'P']];
+def('palette', paints.map((_, k) => canvas(13, 9, (x, y) => {
+  const e = Math.hypot((x - 6) / 6.5, (y - 4) / 4.6);
+  if (e > 1 || Math.hypot(x - 9, y - 5.5) < 1.2) return '.';
+  const i = paints.findIndex(q => (x === q[0] || x === q[0] + 1) && (y === q[1] || y === q[1] + 1));
+  if (i >= 0) return i === k && x === paints[i][0] && y === paints[i][1] ? 'W' : paints[i][2];
+  return e > 0.82 ? 'T' : 'y';
+})));
+
+// Lapis: avanca um pixel por quadro e deixa o traco.
+def('pencil', [0, 1, 2, 3, 4].map(k => canvas(13, 9, (x, y) => {
+  const i = x - k - 1;                                   // distancia da ponta
+  if (y === 8) return x >= 1 && x <= k + 1 ? 'K' : '.';
+  if (i === 7 - y) return i === 0 ? 'K' : i === 1 ? 'y' : i === 6 ? 'P' : i < 7 ? 'Y' : '.';
+  if (i === 8 - y) return i >= 2 && i < 6 ? 'T' : i === 6 ? 'P' : '.';
+  return '.';
+})), [0, 1, 2, 3, 4, 4]);
+
+const handles = ['....K....', '...R.R...', '.RR...RR.', 'R..R.R..R', 'R..R.R..R', '.RR...RR.'];
+def('scissors', [['A.......A', 'A.......A', '.A.....A.', '..A...A..', '...A.A...', ...handles], ['...A.A...', '...A.A...', '...A.A...', '...A.A...', '....A....', ...handles]], [0, 0, 1, 0, 1, 1]);
+
 // Dimensoes fixas por sprite, para o quadro nao pular entre quadros.
 for (const sp of Object.values(S)) {
   sp.w = Math.max(...sp.f.flat().map(r => r.length));
@@ -610,10 +883,46 @@ function draw(name, px, fi = 0) {
 }
 
 // Galeria montada a partir da lista, com dimensoes e numero de quadros lidos do sprite.
-const GALLERY = ['peptide', 'pore', 'bacterium', 'yeast', 'beads', 'docking', 'reads', 'pipeline', 'cluster', 'gpu', 'plot', 'microscope', 'dna', 'protein', 'virus', 'cell', 'membrane', 'antibody', 'plant', 'flask', 'chip', 'network', 'terminal', 'code', 'flag', 'gem', 'bot', 'bolt', 'key', 'critter'];
+const GALLERY = ['peptide', 'pore', 'bacterium', 'yeast', 'beads', 'docking', 'reads', 'pipeline', 'cluster', 'gpu', 'plot', 'microscope', 'dna', 'protein', 'virus', 'cell', 'membrane', 'antibody', 'plant', 'flask', 'chip', 'network', 'terminal', 'code', 'flag', 'gem', 'bot', 'bolt', 'key', 'critter',
+  'lens', 'vortex', 'planet', 'potion', 'scope', 'atom', 'cryostat', 'petri', 'gel', 'pipette', 'tube', 'wellplate',
+  'researcher', 'analyst', 'presenter', 'courier', 'desk', 'cactus',
+  'book', 'coffee', 'camera', 'palette', 'pencil', 'scissors'];
 document.getElementById('gallery').innerHTML = GALLERY.map(n =>
-  `<div class="cell"><span data-sprite="${n}" data-px="6"></span><span class="mono">${n}<br>${S[n].w} x ${S[n].h}<br>${S[n].f.length} frames</span></div>`).join('');
+  `<div class="cell"><span data-sprite="${n}" data-px="${Math.min(6, Math.floor(96 / Math.max(S[n].w, S[n].h)))}"></span><span class="mono">${n}<br>${S[n].w} x ${S[n].h}<br>${S[n].f.length} frames</span></div>`).join('');
 document.getElementById('n-sprites').textContent = GALLERY.length;
+
+// 06 Rails: cada caixa ocupa uma coluna do conteudo (0 a 8); a coluna 0 e do rotulo.
+const RAILS = [
+  ['Q1', [[1, 'lens', 'green-300'], [5, 'vortex', 'rose-600'], [8, 'planet', 'yellow-500']]],
+  ['Q2', [[3, 'potion', 'yellow-300', 1], [6, 'atom', 'cream-50']]],
+  ['Q3', [[1, 'microscope', 'lavender-300', 1], [7, 'scope', 'mint-500']]],
+  ['Q4', [[5, 'cryostat', 'blue-200', 1]]]
+];
+let railN = 0;
+document.getElementById('rail-list').innerHTML = RAILS.map(([label, boxes]) =>
+  `<div class="rail"><span class="mono">${label}</span>${boxes.map(([col, name, fill, tall]) =>
+    `<i class="box${tall ? ' tall' : ''}" style="left:calc(100% / 9 * ${col}); background:var(--${fill}); --d:${(.5 + .15 * railN++).toFixed(2)}s"><span data-sprite="${name}" data-px="4"></span></i>`).join('')}</div>`).join('');
+
+// 10 Charts: dados de exemplo; a primeira linha e a serie em destaque.
+const SETS = {
+  acc: { title: 'Accuracy on the Held-Out Set', axis: 'Correct answers on the held-out set (%)', max: 100, unit: '%',
+    rows: [['This model', 71], ['Baseline A', 64], ['Baseline B', 58], ['Baseline C', 49], ['Baseline D', 37], ['Baseline E', 22]] },
+  thr: { title: 'Sequences Scored per Second', axis: 'Sequences scored per second on one GPU', max: 2000, unit: '',
+    rows: [['This model', 1840], ['Baseline A', 1210], ['Baseline C', 960], ['Baseline B', 640], ['Baseline E', 410], ['Baseline D', 180]] }
+};
+function chart(id) {
+  const s = SETS[id], ticks = [0, .25, .5, .75, 1];
+  const lines = ticks.slice(1, 4).map(t => `<u style="left:${t * 100}%"></u>`).join('');
+  document.getElementById('chart').innerHTML = `<h3>${s.title}</h3>` + s.rows.map(([name, v], i) =>
+    `<div class="bar-row"><span class="name${i ? '' : ' lead'}">${name}</span><span class="track">${lines}<i class="${i ? '' : 'lead'}" style="width:${v / s.max * 100}%; --d:${i * .08}s"></i></span><span class="val">${v.toLocaleString('en-US')}${s.unit}</span></div>`).join('') +
+    `<div class="bar-row axis"><span class="name mono">${s.axis}</span><span class="track">${ticks.map(t => `<span style="left:${t * 100}%">${(t * s.max).toLocaleString('en-US')}</span>`).join('')}</span><span></span></div>` +
+    `<div class="key"><span><i class="lead"></i>This model</span><span><i></i>Baselines</span><span class="mono">Example data</span></div>`;
+}
+chart('acc');
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(o => o.setAttribute('aria-selected', o === t));
+  chart(t.dataset.set);
+}));
 
 const live = [];
 document.querySelectorAll('[data-sprite]').forEach((el, n) => {
@@ -627,7 +936,7 @@ document.getElementById('cols').innerHTML = Array.from({ length: 12 }, (_, i) =>
 
 // 02 Colour: tres linhas completas de seis (neutros, quentes, frios).
 const SW = ['cream-50', 'cream-100', 'cream-200', 'ink-800:d', 'ink-900:d', 'ink-950:d',
-  'yellow-300', 'yellow-500', 'tangerine-500', 'orange-400', 'orange-600:d', 'red-600:d',
+  'yellow-300', 'yellow-500', 'mint-500', 'rose-400', 'rose-600:d', 'navy-600:d',
   'blue-200', 'blue-400', 'blue-600:d', 'green-300', 'green-500', 'lavender-500:d'];
 const css = getComputedStyle(document.documentElement);
 document.getElementById('ramps').innerHTML = SW.map(s => {
@@ -635,12 +944,12 @@ document.getElementById('ramps').innerHTML = SW.map(s => {
   return `<div class="sw ${d || ''}" style="background:var(--${n})">${n}<br>${css.getPropertyValue('--' + n).trim()}</div>`;
 }).join('');
 
-// 05 Surfaces: ladrilhos em tons de uma unica familia.
+// 07 Surfaces: ladrilhos em tons de uma unica familia.
 const RAMPS = {
-  orange: ['#ff6529', '#fa500f', '#ff5229', '#ff8204', '#fa500f', '#ff6529'],
-  blue: ['#b9daff', '#87c6fd', '#b9daff', '#55b3fb', '#e0efff', '#0082e6'],
-  green: ['#94eacc', '#6cd2a7', '#b8f1dd', '#44ba82', '#94eacc', '#1b7250'],
-  yellow: ['#fec63a', '#ffaf01', '#ffdd73', '#fec63a', '#ffe8a2', '#ffaf01']
+  navy: ['#2e4bc6', '#2640ad', '#3a58d6', '#1a2b7a', '#2e4bc6', '#4a67e0'],
+  rose: ['#f4708c', '#ee4266', '#f7899f', '#d93558', '#f4708c', '#ee4266'],
+    green: ['#94eacc', '#6cd2a7', '#b8f1dd', '#44ba82', '#94eacc', '#1b7250'],
+  yellow: ['#ffdb63', '#ffd23f', '#ffe587', '#ffdb63', '#fff0b8', '#ffd23f']
 };
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const fields = [...document.querySelectorAll('.field')].map(f => {
@@ -654,7 +963,7 @@ const fields = [...document.querySelectorAll('.field')].map(f => {
   return { ramp, tiles };
 });
 
-// 08 Motion: efeitos de pixelizacao, desenhados em uma grade de celulas no mesmo relogio.
+// 11 Motion: efeitos de pixelizacao, desenhados em uma grade de celulas no mesmo relogio.
 const grid = (w, h, rects) => `<svg viewBox="0 0 ${w} ${h}" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">${rects}</svg>`;
 const px = (x, y, s, fill) => `<rect x="${x}" y="${y}" width="${s}" height="${s}" fill="${fill}"/>`;
 const order = Array.from({ length: 64 }, (_, i) => i).sort(() => Math.random() - .5);
@@ -664,7 +973,7 @@ const FX = {
   dissolve(n) {
     const t = n % 44, gone = t < 6 ? 0 : t < 22 ? (t - 5) * 4 : t < 26 ? 64 : Math.max(0, 64 - (t - 25) * 4);
     return grid(28, 18, order.map((c, i) => i < gone ? '' :
-      px(10 + c % 8, 5 + Math.floor(c / 8), 1, i < gone + 4 && gone > 0 && gone < 64 ? '#ffaf01' : '#fa500f')).join(''));
+      px(10 + c % 8, 5 + Math.floor(c / 8), 1, i < gone + 4 && gone > 0 && gone < 64 ? '#ffd23f' : '#2e4bc6')).join(''));
   },
   // O mesmo circulo amostrado em celulas de 32, 16, 8 e 4 px.
   resolve(n) {
@@ -680,7 +989,7 @@ const FX = {
     let out = '';
     for (let y = 0; y < 18; y++) for (let x = 0; x < 28; x++) {
       const d = x + y;
-      if (d < front && d >= back) out += px(x, y, 1, d >= front - 3 ? '#ffdd73' : d < back + 3 ? '#ff8204' : '#ffaf01');
+      if (d < front && d >= back) out += px(x, y, 1, d >= front - 3 ? '#ffe587' : d < back + 3 ? '#3bceac' : '#ffd23f');
     }
     return grid(28, 18, out);
   },
